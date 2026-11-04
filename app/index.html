@@ -55,6 +55,14 @@ a.card:focus-visible{outline:2px solid var(--amber-solid);outline-offset:2px}
 .grow{flex:1;min-width:0}
 .open{font-size:13px;font-weight:600;color:var(--amber);flex:none}
 .soon{opacity:.5;pointer-events:none}
+.done-badge{
+  display:inline-flex;align-items:center;gap:5px;flex:none;
+  font-size:12px;font-weight:600;color:var(--teal);
+  background:var(--teal-wash);border-radius:999px;padding:3px 10px;margin-left:8px;
+  vertical-align:middle;white-space:nowrap
+}
+a.card.finished{border-color:var(--teal)}
+a.card.finished .day{color:var(--teal);border-color:var(--teal)}
 footer{margin-top:26px;font-size:12.5px;color:var(--ink-3);text-align:center;line-height:1.5}
 </style>
 </head>
@@ -194,5 +202,23 @@ footer{margin-top:26px;font-size:12.5px;color:var(--ink-3);text-align:center;lin
 
   <footer>Use the email address you registered with.</footer>
 </div>
+<script>
+/* A tracker saves its state under js-everywhere-<id> and sets submittedAt
+   when the student presses Submit. The index shares that origin, so it can
+   mark those assignments Finished. */
+document.querySelectorAll("a.card").forEach(card => {
+  const id = card.getAttribute("href").replace("-tracker.html", "");
+  try {
+    const saved = JSON.parse(localStorage.getItem("js-everywhere-" + id) || "null");
+    if (!saved || !saved.submittedAt) return;
+    card.classList.add("finished");
+    const badge = document.createElement("span");
+    badge.className = "done-badge";
+    badge.textContent = "✓ Finished";
+    card.querySelector(".t").after(badge);
+    card.querySelector(".open").textContent = "Review →";
+  } catch (e) {}
+});
+</script>
 </body>
 </html>
