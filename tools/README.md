@@ -195,3 +195,9 @@ may only be appended.
 
 The roster was built from a CSV export of the sheet on 2026-09-02:
 55 students, sheet rows 2–56.
+
+## Day 12–16 (Vue and Node/Express)
+
+Built by `node tools/build-day-trackers.js` from the problem-style assignments in `Day-12-…` to `Day-16-…` (a warm-up, four problems, a ship-it task: 25–26 required checks + 4 bonus each). Codes use prefixes `D12.`–`D16.` and salts `js-everywhere-dayNN-v1`; files are `app/dayNN-tracker.html`, `codec-dayNN.js`, `decode-dayNN.js`, `checks-dayNN.json`.
+
+These pages are **code-only** (`ENDPOINT = ""`): the Apps Script rejects `day > 10` (`bad_day`). To record grades automatically, raise that limit in `apps-script/Code.gs`, add the new day columns to the sheet, redeploy, and set `ENDPOINT` in the pages. Re-run the builder after editing any assignment; bump `SALT_VERSION` if checks change after students submitted.

@@ -8,6 +8,9 @@ Thumbs.db
 # Node
 node_modules/
 
+# Book
+book/
+
 # Course materials (local only)
 JS_Everywhere_6Month_Timeline.md
 JS_Everywhere_Intro_Session.pptx
@@ -19,7 +22,11 @@ Videos/
 *.mov
 *.mkv
 *.avi
-
+*.pptx
+*.pdf
+*.jpg
+*.epub
+*.png
 # Student roster — personal data, kept local.
 # The app embeds it at publish time via tools/embed-roster.js
 tools/roster.json
