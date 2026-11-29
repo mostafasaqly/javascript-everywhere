@@ -10,6 +10,7 @@ node_modules/
 
 # Book
 book/
+book-kids/
 
 # Course materials (local only)
 JS_Everywhere_6Month_Timeline.md
