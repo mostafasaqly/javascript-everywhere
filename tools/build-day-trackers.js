@@ -24,7 +24,7 @@ const read = p => fs.readFileSync(p, "utf8").split("\r\n").join("\n");
 const template = read(path.join(root, "app", "day06-tracker.html"));
 const decodeTemplate = read(path.join(__dirname, "decode-day06.js"));
 
-const SALT_VERSION = { 12: "v1", 13: "v1", 14: "v1", 15: "v1", 16: "v1" };
+const SALT_VERSION = { 12: "v1", 13: "v1", 14: "v1", 15: "v1", 16: "v1", 17: "v1" };
 
 const EXPORTS = ["", 'if (typeof module !== "undefined") {',
   "  module.exports = { encodeSubmission, decodeSubmission, sign, SALT };", "}", ""].join("\n");
@@ -116,6 +116,22 @@ const DAYS = [
         rule: "No plaintext password anywhere — proven with <code>grep</code>", quality: "All eight walk-through rows have a test" }
     ],
     bonus: ["B1 Zod schema compared with hand validation", "B2 Refresh tokens with rotation", "B3 <code>helmet()</code> and a body limit", "B4 <code>/api/auth/me</code> and a React AuthProvider"]
+  },
+  {
+    n: 17, folder: "Day-17-SQL-PostgreSQL-Fundamentals", name: "SQL Fundamentals — Ask the Database",
+    eyebrow: "Track 3 · Day 17 · SQL", branch: "feature/day-17", build: "<code>reset.sql</code> runs twice in a row with no errors",
+    problems: [
+      { title: "The Right Rows", lead: "Eight questions, one <code>SELECT</code> each.", examples: 8,
+        rule: "No hard-coded ids in any <code>WHERE</code>; Q4 skips blog, logo and Catalog", quality: "Q3 keeps tasks with no due date and Q5 is not fooled by <code>AND</code>/<code>OR</code>" },
+      { title: "Pages of Tasks", lead: "<code>LIMIT</code>/<code>OFFSET</code> from <code>:page</code> and <code>:limit</code>.", examples: 9,
+        rule: "<code>OFFSET</code> is computed from <code>:page</code> and <code>:limit</code>, never hard-coded", quality: "Ties break by <code>id</code>, no-date tasks are last both ways, and every id appears on exactly one page" },
+      { title: "The Dashboard", lead: "One-row stats with an injected <code>today</code>.", examples: 6,
+        rule: "One <code>SELECT</code> that reads the table once (<code>FILTER</code>, no subqueries)", quality: "<code>percent_done</code> rounds correctly (42, not 41) and an empty table gives 0" },
+      { title: "Extend TaskFlow DB: Priorities & My Day", lead: "Priority, <code>updated_at</code>, My day, mark done, cleanup.", examples: 10,
+        behaviours: ["<code>reset.sql</code> rebuilds 6 rows and 8 columns, twice in a row", "<code>priority</code> defaults to 2 and the starting priorities match by title", "My day lists 1, 4, 2 — priority before due date", "Mark done changes one row once; a repeat or a missing id is <code>UPDATE 0</code>", "Cleanup previews with the same <code>WHERE</code>, then deletes only task 3"],
+        rule: "Every <code>UPDATE</code>/<code>DELETE</code> has a <code>WHERE</code> — proven with <code>grep</code>", quality: "All ten walk-through rows screenshotted" }
+    ],
+    bonus: ["B1 <code>estimate_hours</code> with <code>sum</code> and <code>avg</code>", "B2 100,000 rows with <code>generate_series</code>, timed in psql", "B3 <code>EXPLAIN</code> read and explained", "B4 CSV export with psql's copy compared with Day 14"]
   }
 ];
 
